@@ -33,8 +33,8 @@ This template includes Next.js 16 with the following enhancements:
 
 ### Features
 
-- Next.js 16.3.6 with Turbopack (default bundler)
-- React 19.3.0
+- Next.js 16.5 with Turbopack (default bundler)
+- React 19.3
 - TypeScript 5
 - Pantheon cache handler with auto-detection (GCS/file-based)
 - Minimal and unopinionated (no styling framework)
@@ -90,9 +90,15 @@ const nextConfig: NextConfig = {
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `CACHE_BUCKET` | GCS bucket name for cache storage | Required for production |
-| `OUTBOUND_PROXY_ENDPOINT` | Edge cache proxy endpoint | Optional |
+| `CACHE_BUCKET` | GCS bucket name for cache storage. Set by Pantheon. | Required for production |
+| `OUTBOUND_PROXY_ENDPOINT` | Pantheon's CDN purge endpoint. Set by Pantheon; without it the CDN is not purged. | Optional |
 | `CACHE_DEBUG` | Enable debug logging (`true` or `1`) | Optional |
+| `CACHE_PURGE_MODE` | What a revalidation purges at the CDN: `keys` (default), `paths` or `both` | Optional |
+| `CACHE_SURROGATE_KEYS` | `off` stops sending cache tags in the `Surrogate-Key` header, and makes `paths` the default purge mode | Optional |
+| `CACHE_DEPLOY_PURGE` | `full` makes a deploy purge the whole CDN cache instead of only the previous build's responses (`key`, the default) | Optional |
+| `CACHE_STALE_NO_CDN` | `on` keeps responses Next.js marks stale out of the CDN | Optional |
+
+See the [cache handler README](https://github.com/pantheon-systems/nextjs-cache-handler#environment-variables) for every variable.
 
 #### Example .env
 
