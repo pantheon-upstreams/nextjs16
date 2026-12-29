@@ -38,6 +38,13 @@ const nextConfig: NextConfig = {
 
   // Disable in-memory caching to use custom handler
   cacheMaxMemorySize: 0,
+
+  // Images are resized inside the app container, so keeping these lists small
+  // will help sustain performance.
+  images: {
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [32, 64, 128, 256, 384],
+  },
 };
 
 export default nextConfig;

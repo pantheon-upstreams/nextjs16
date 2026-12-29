@@ -78,13 +78,24 @@ const nextConfig: NextConfig = {
   },
 
   // Disable in-memory caching
-  cacheMaxMemorySize: 0,
+  cacheMaxMemorySize: 0, 
+    
+  // Images are resized inside the app container, so keeping these lists small
+  // will help sustain performance.
+  images: {
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [32, 64, 128, 256, 384],
+  },
 };
 ```
 
 **Two Cache Handlers:**
 - `cacheHandler.ts`: Legacy handler for ISR, route handlers, and fetch cache
 - `use-cache-handler.ts`: Next.js 16 handler for the new `'use cache'` directive
+
+#### Image Widths
+
+Images are resized inside the app container, so this template offers fewer widths than Next.js does by default. That means fewer resizes and less memory use. Edit `images.deviceSizes` and `images.imageSizes` in `next.config.ts` to change them, or delete them to use the Next.js defaults.
 
 #### Environment Variables
 
